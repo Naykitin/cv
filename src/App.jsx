@@ -81,7 +81,7 @@ function runWithViewTransition(updateState) {
 }
 
 const stats = [
-  { value: '5+', label: 'Years of full-stack engineering' },
+  { value: '3+', label: 'Years of full-stack engineering' },
   { value: '2026', label: 'Independent Lead Contractor' },
   { value: '15+', label: 'Production SaaS & automation systems shipped' },
 ];
