@@ -22,7 +22,7 @@ A personal CV / portfolio site whose success is measured in outbound contact: a 
 
 - Visitors land once, scan, and leave — no login, no repeat sessions, no in-page task to complete.
 - The site auto-localizes on load via IP geolocation (`free.freeipapi.com`): visitors detected in Ukraine see the Ukrainian CV PDF and a Ukrainian phone/Telegram contact; everyone else sees the default (Spain-based) CV and WhatsApp contact. There is no manual language switcher.
-- The CV exists as two static PDFs (`public/Nikitin_Vladyslav_CV.pdf`, `public/Nikitin_Vladyslav_CV_UA.pdf`), independent of on-page content — they must stay in sync with what the page claims.
+- The CV exists as two static PDFs: `public/Vladyslav_Nikitin_CV.pdf` (Full-Stack, linked from the page) and `public/Vladyslav_Nikitin_CV_WordPress.pdf` (WordPress & e-commerce, not linked, sent manually). They are independent of on-page content and must stay in sync with what the page claims.
 - The contact form submits through a third-party endpoint (Formspree) with no backend of its own.
 - The site is a static Vite/React build pushed via a GitHub Actions workflow into a separate `naykitin.github.io` repo (GitHub Pages), triggered by pushes to a `deploy` branch. This deploy pipeline is a durable, already-built part of the product, not aspirational — it is itself referenced as evidence of the "CI/CD Pipelines" skill claim.
 
