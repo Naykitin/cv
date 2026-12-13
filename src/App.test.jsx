@@ -16,7 +16,7 @@ test('renders CV hero heading', () => {
   expect(heading).toBeInTheDocument();
 });
 
-test('uses Ukrainian CV download for visitors from Ukraine', async () => {
+test('uses Ukrainian phone for visitors from Ukraine and keeps the main CV download', async () => {
   global.fetch = vi.fn().mockResolvedValue({
     ok: true,
     json: async () => ({ countryCode: 'UA' }),
@@ -25,13 +25,13 @@ test('uses Ukrainian CV download for visitors from Ukraine', async () => {
   render(<App />);
 
   await waitFor(() => {
-    expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute(
-      'href',
-      '/Vladyslav_Nikitin_CV_UA.pdf'
-    );
+    expect(screen.getAllByRole('link', { name: /\+380 99 764 4998/i })).toHaveLength(2);
   });
 
-  expect(screen.getAllByRole('link', { name: /\+380 99 764 4998/i })).toHaveLength(2);
+  expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute(
+    'href',
+    '/Vladyslav_Nikitin_CV.pdf'
+  );
   screen.getAllByRole('link', { name: /\+380 99 764 4998/i }).forEach((phoneLink) => {
     expect(phoneLink).toHaveAttribute('href', 'https://t.me/naykitin');
   });

@@ -47,8 +47,7 @@ function LinkedinIcon({ size = 16 }) {
   );
 }
 
-const defaultCvFile = '/Vladyslav_Nikitin_CV.pdf';
-const uaCvFile = '/Vladyslav_Nikitin_CV_UA.pdf';
+const cvFile = '/Vladyslav_Nikitin_CV.pdf';
 const defaultPhoneNumber = '+34 672 806 935';
 const uaPhoneNumber = '+380 99 764 4998';
 const defaultPhoneHref = 'https://wa.me/34672806935';
@@ -81,8 +80,8 @@ function runWithViewTransition(updateState) {
 }
 
 const stats = [
-  { value: '3+', label: 'Years of full-stack engineering' },
-  { value: '2026', label: 'Independent Lead Contractor' },
+  { value: '5+', label: 'Years of commercial web development' },
+  { value: '5', label: 'Client projects owned end to end in 2026' },
   { value: '15+', label: 'Production SaaS & automation systems shipped' },
 ];
 
@@ -164,15 +163,15 @@ const expertise = skillCategories.flatMap((group) => group.skills);
 
 const experience = [
   {
-    role: 'Lead Full-Stack Software Contractor / Autónomo',
-    company: 'Self-Employed (Client: German Digital Consultancy / Software Studio)',
+    role: 'Full-Stack Engineer (Freelance)',
+    company: 'Self-employed (autónomo) · Client: German software consultancy',
     period: 'May 2026 – Present',
     location: 'Remote, Spain',
     points: [
-      'Act as primary full-stack engineering contractor for an enterprise client in Germany, architecting and delivering high-performance web applications, specialized portals, and marketplace platforms from scratch.',
-      'Architected and shipped Car Service Platform (auto marketplace): built scalable REST APIs using Django, DRF, PostgreSQL, Redis, and Celery; paired with a Next.js 16 web frontend and React Native (Expo) mobile client. Secured auth with JWT and Cloudflare Turnstile.',
+      'Sole engineer for the client: own architecture, development, and deployment of 5 web and mobile projects delivered in 7 months — web applications, specialized portals, and marketplace platforms built from scratch.',
+      'Building Car Service Platform (auto marketplace) from scratch: REST APIs using Django, DRF, PostgreSQL, Redis, and Celery; paired with a Next.js 16 web frontend and React Native (Expo) mobile client. Secured auth with JWT and Cloudflare Turnstile.',
       'Built Ajax multi-service platform: decoupled frontend (Next.js 16) and headless backend (Strapi 5, SQLite), alongside a real-time telephony microservice (Fastify, TypeScript, Asterisk ARI, Google Cloud TTS, WebSockets).',
-      'Engineered Automated Voice Dialing System (debt-dialer): Asterisk 20 (PJSIP) + Python 3.12 via AMI Originate, multi-engine TTS (Google Cloud Chirp3-HD, Gemini, local Piper, Azure), interactive IVR keypress branching ("1" confirmation / "2" consultation lead), bi-directional Google Sheets sync, and a Telegram control bot.',
+      'Engineered Automated Voice Dialing System (debt-dialer): Asterisk 20 (PJSIP) + Python 3.12 via AMI Originate, multi-engine TTS (Google Cloud Chirp3-HD, Gemini, local Piper, Azure), interactive IVR keypress branching ("1" confirmation / "2" consultation lead), bi-directional Google Sheets sync, and a Telegram control bot. Calls hundreds of customers per run, about 3 runs a week, fully replacing a manual calling role.',
       'Deployed and customized Cal.diy (open-source scheduling infrastructure based on calcom/cal.diy): Next.js, TypeScript, Tailwind CSS, tRPC, Prisma, and PostgreSQL monorepo, integrating multi-calendar synchronization and self-hosted conferencing.',
       'Developed Spilka (spilka.law): a production legal service platform powered by Next.js 16, Payload CMS 3, and PostgreSQL 16.',
       'Accelerated day-to-day SDLC delivery by integrating an AI-native toolchain: orchestrating Claude Code via terminal CLI, custom Model Context Protocol (MCP) servers, and isolated Git worktree workflows.',
@@ -185,7 +184,7 @@ const experience = [
     location: 'Remote',
     points: [
       'Built dynamic React and Next.js interfaces, landing pages, API-powered forms, and data-driven components.',
-      'Designed and deployed WordPress and Shopify e-commerce stores with polished checkout flows.',
+      'Launched about 10 WooCommerce and Shopify e-commerce stores with polished checkout flows.',
       'Developed secure payment solutions, third-party API integrations, and CRM tracking systems.',
       'Mentored developers, defined technical standards, and improved internal development workflows.',
       'Used AI tools to speed up delivery, optimize code, and understand new APIs and technologies quickly.',
@@ -194,7 +193,7 @@ const experience = [
   {
     role: 'WordPress Developer',
     company: 'NextG',
-    period: 'March 2023 - June 2024',
+    period: 'March 2023 - June 2024 (part-time from November 2023)',
     location: 'Remote',
     points: [
       'Designed and developed landing pages from customer requirements.',
@@ -214,10 +213,10 @@ const experience = [
     ],
   },
   {
-    role: 'HTML Coder',
+    role: 'HTML/CSS Developer',
     company: 'Aweb Systems',
     period: 'February 2021 - March 2022',
-    location: 'Office',
+    location: 'Kharkiv, Ukraine',
     points: [
       'Created website layouts for WordPress, Joomla, Bitrix, and ModX.',
       'Improved site designs and SEO foundations to support visibility and performance.',
@@ -298,7 +297,6 @@ const services = [
 
 function useLocalizedContact() {
   const [contact, setContact] = useState({
-    cvFile: defaultCvFile,
     phoneNumber: defaultPhoneNumber,
     phoneHref: defaultPhoneHref,
   });
@@ -324,14 +322,12 @@ function useLocalizedContact() {
         const isUkraine = data.countryCode === 'UA';
 
         setContact({
-          cvFile: isUkraine ? uaCvFile : defaultCvFile,
           phoneNumber: isUkraine ? uaPhoneNumber : defaultPhoneNumber,
           phoneHref: isUkraine ? uaPhoneHref : defaultPhoneHref,
         });
       } catch (error) {
         if (error.name !== 'AbortError') {
           setContact({
-            cvFile: defaultCvFile,
             phoneNumber: defaultPhoneNumber,
             phoneHref: defaultPhoneHref,
           });
@@ -349,7 +345,7 @@ function useLocalizedContact() {
 
 function App() {
   const shellRef = useRef(null);
-  const { cvFile, phoneHref, phoneNumber } = useLocalizedContact();
+  const { phoneHref, phoneNumber } = useLocalizedContact();
   const [formState, setFormState] = useState({ status: 'idle', message: '' });
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [validFields, setValidFields] = useState({ name: false, email: false, message: false });
@@ -513,7 +509,7 @@ function App() {
               </span>
             </div>
             <p className="hero-name">Vladyslav Nikitin</p>
-            <h1 id="hero-title">Lead full-stack engineer building scalable SaaS, automation, and modern web platforms.</h1>
+            <h1 id="hero-title">Full-stack engineer building scalable SaaS, automation, and modern web platforms.</h1>
             <p className="hero-text">
               I architect and deliver high-performance web applications—from Next.js frontends and Cloudflare serverless backends to complex telephony, real-time data flows, and AI-native integrations.
             </p>
